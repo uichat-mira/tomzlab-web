@@ -26,13 +26,13 @@
 
 ## 本地验证
 
-环境：Node.js ≥22.12、Python 3、curl。当前使用 Folio dev **`7d06408aa25bde1b00409366cf302883af67592f`** 的隔离打包候选；不能把 npm 0.1.1 误认为已具备该能力。**不再依赖旧的 Folio 订阅 Hook 候选。**
+环境：Node.js ≥22.12、Python 3、curl。当前使用 Folio 0.3.2 **`aa83c3ee400024495dd9075c6e64115739a2b95a`**，CI、预览和生产均从该源码打包。**不再依赖旧的 Folio 订阅 Hook 候选。**
 
 ```sh
 npm ci --no-audit --no-fund
-# 在已检出上述 Folio dev 提交的独立目录里：
-bash scripts/pack-folio-candidate.sh /path/to/folio-dev /tmp
-npm install --no-save --package-lock=false /tmp/uichat-mira-folio-0.1.1.tgz
+# 先在独立目录检出上述 Folio 发布提交：
+bash scripts/pack-folio-candidate.sh /path/to/folio /tmp
+npm install --no-save --package-lock=false /tmp/uichat-mira-folio-0.3.2.tgz
 npm run test:contract
 npm run typecheck
 TOMZLAB_FEED_MODE=required npm run build
